@@ -44,6 +44,8 @@ body{margin:0;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 55%,#f
 .unit p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:.95rem}
 .unit .st{flex:none;text-align:right;font-weight:800;white-space:nowrap}
 .unit .st small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+.unit .lock{display:inline-block;margin-top:6px;color:#c2410c;background:#fff1e0;border-radius:10px;padding:2px 8px;font-weight:800;font-size:.85rem}
+.unit .lock.ok{color:#11663b;background:#dcf7e8}
 .soon{margin-top:18px;text-align:center;color:var(--muted);font-weight:700;background:rgba(255,255,255,.6);border:2px dashed var(--line);
   border-radius:18px;padding:14px}
 .ground{margin-top:24px;display:flex;justify-content:space-around;font-size:30px;background:#7ccf6a;border-radius:20px 20px 0 0;padding:8px 6px 4px}
@@ -74,6 +76,13 @@ body{margin:0;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 55%,#f
 const UNITS = (window.VH_LESSONS || []).filter(l => l.subject === "english");
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* Bài mới nhất: cần xong 50% số trò mới mở khoá app (luật trong lessons.js) */
+const lockTag = u => {
+  if (!window.VH_unlockInfo) return "";
+  const k = VH_unlockInfo();
+  if (k.lesson !== u) return "";
+  return k.left ? `<span class="lock">🔒 Bài mới: xong thêm ${k.left} trò để mở khoá app</span>` : `<span class="lock ok">🔓 Đã mở khoá app</span>`;
+};
 document.getElementById("units").innerHTML = UNITS.map(u => {
   const p = window.VH_progress ? VH_progress(u) : null;
   const st = !p ? "" :
@@ -83,7 +92,7 @@ document.getElementById("units").innerHTML = UNITS.map(u => {
       <div class="tx">
         <div class="no">Unit ${u.unit}</div>
         <h2>${esc(u.title)}</h2>
-        <p>${esc(u.desc)}</p>
+        <p>${esc(u.desc)}</p>${lockTag(u)}
       </div>${st}
     </a>`;
 }).join("");

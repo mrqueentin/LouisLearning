@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Huy hiệu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --sky:#bfe6ff; --sky2:#e9f7ff;
+  --ink:#1d2a44; --muted:#55627d; --card:#ffffff; --line:#d7e3f2;
+  --red:#ff5a5f; --orange:#ff9f1c; --yellow:#ffd23f; --green:#2bb673; --blue:#2f80ed; --purple:#8e5cf7;
+  --display:'Baloo 2',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(180deg,#e4d7ff 0%,#f3eeff 50%,#f4fbe9 100%) fixed;background-color:#f3eeff;
+  color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:680px;margin:0 auto}
+.homeback{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--card);
+  color:var(--ink);text-decoration:none;font-weight:800;font-size:1.05rem;box-shadow:0 4px 0 rgba(29,42,68,.14)}
+.homeback:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(29,42,68,.14)}
+.homeback:focus-visible,.badge:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{text-align:center;margin:10px 0 14px}
+.hero .big{font-size:60px;line-height:1}
+.hero h1{font-family:var(--display);font-size:clamp(2rem,8vw,2.8rem);font-weight:800;margin:2px 0 0;line-height:1.05;color:var(--purple)}
+.hero p{margin:4px 0 0;color:var(--muted);font-weight:800}
+.meter{background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:0 5px 0 #d4c2f7;margin-bottom:16px;text-align:center;font-weight:800}
+.meter .bar{height:16px;border-radius:999px;background:#efe9fb;margin-top:8px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#b388ff,#8e5cf7);transition:width .8s}
+.sec{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:18px 4px 8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 6px 10px;border-radius:20px;background:var(--card);
+  box-shadow:0 4px 0 rgba(29,42,68,.12);border:3px solid transparent;font:inherit;color:inherit;cursor:pointer}
+.badge .ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:34px;
+  background:radial-gradient(circle at 35% 30%,#fff7c2,#ffd23f 70%,#f0b400);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.badge b{font-size:.88rem;line-height:1.2}
+.badge.got{border-color:#ffd23f}
+.badge.lock .ic{background:#e7ebf2;filter:grayscale(1);opacity:.55}
+.badge.lock b{color:var(--muted)}
+.badge.mystery .ic{filter:none;opacity:1;background:#e7ebf2;color:#9aa5b8;font-family:var(--display);font-weight:800;font-size:28px}
+.badge.new{animation:glow 1.2s ease-in-out 3}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(142,92,247,.35)}}
+.tip{margin:16px 4px 0;text-align:center;color:var(--muted);font-weight:700;font-size:.92rem}
+.modal{position:fixed;inset:0;background:rgba(20,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:24px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:pop .3s}
+.box .ic{font-size:64px;line-height:1}
+.box h3{font-family:var(--display);font-size:1.5rem;margin:8px 0 4px}
+.box p{margin:0 0 6px;color:var(--muted);font-weight:700}
+.box .st{font-weight:800}
+.box button{margin-top:10px;min-height:50px;width:100%;font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:999px;background:var(--purple);color:#fff;cursor:pointer}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="homeback" href="./">← Chọn môn</a>
+  <header class="hero">
+    <div class="big" aria-hidden="true">🏅</div>
+    <h1>Album huy hiệu</h1>
+    <p>Sưu tập cho đủ bộ nhé!</p>
+  </header>
+  <section class="meter" aria-live="polite">
+    <div id="count"></div>
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+  </section>
+  <main id="list"></main>
+  <p class="tip">Chạm vào huy hiệu để xem cách nhận.<br>Huy hiệu <b>???</b> là huy hiệu bí ẩn — tự khám phá nhé! 😉</p>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="box">
+    <div class="ic" id="mIc"></div>
+    <h3 id="mName"></h3>
+    <p id="mHow"></p>
+    <p class="st" id="mSt"></p>
+    <button type="button" id="mOk">OK</button>
+  </div>
+</div>
+
+<script>/* Luôn tải lessons.js mới nhất (tránh app/trình duyệt dùng bản cũ trong bộ nhớ đệm) */document.write('<script src="lessons.js?t='+Date.now()+'"><\/script>');</script>
+<script>
+(function(){
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const all = VH_badges();
+const fresh = {}; VH_newBadges(true).forEach(b=>fresh[b.id]=1);
+const got = all.filter(b=>b.got).length;
+document.getElementById("count").innerHTML = `Em đã có <span style="color:var(--purple);font-size:1.3em">${got}</span> / ${all.length} huy hiệu`;
+setTimeout(()=>document.getElementById("bar").style.width = (100*got/all.length)+"%", 50);
+
+const groups = [
+  ["🔥 Chuỗi ngày & Thử thách", b=>/^(streak|daily|perfect)/.test(b.id)],
+  ["📚 Bài học", b=>/^(first|done-|full-)/.test(b.id)],
+  ["⭐ Ngôi sao", b=>/^stars/.test(b.id)],
+  ["❓ Bí ẩn", b=>b.hidden]
+];
+document.getElementById("list").innerHTML = groups.map(([title,fn])=>{
+  const items = all.filter(fn);
+  return `<h2 class="sec">${title}</h2><div class="grid">${items.map(b=>{
+    const mystery = b.hidden && !b.got;
+    return `<button class="badge ${b.got?"got":"lock"} ${mystery?"mystery":""} ${fresh[b.id]?"new":""}" data-id="${esc(b.id)}" type="button">
+      <span class="ic" aria-hidden="true">${mystery?"?":b.icon}</span><b>${mystery?"???":esc(b.name)}</b></button>`;
+  }).join("")}</div>`;
+}).join("");
+
+const modal = document.getElementById("modal");
+document.querySelectorAll(".badge").forEach(el=>el.onclick=()=>{
+  const b = all.find(x=>x.id===el.dataset.id), mystery = b.hidden && !b.got;
+  document.getElementById("mIc").textContent = mystery ? "❓" : b.icon;
+  document.getElementById("mName").textContent = mystery ? "Huy hiệu bí ẩn" : b.name;
+  document.getElementById("mHow").textContent = mystery ? "Bí mật! Hãy học chăm chỉ và thử nhiều điều để khám phá nhé." : b.how;
+  document.getElementById("mSt").textContent = b.got ? "✅ Em đã có huy hiệu này!" : "🔒 Chưa có — cố lên nhé!";
+  document.getElementById("mSt").style.color = b.got ? "var(--green)" : "var(--muted)";
+  modal.classList.add("on");
+});
+document.getElementById("mOk").onclick = ()=>modal.classList.remove("on");
+modal.onclick = e=>{ if(e.target===modal) modal.classList.remove("on"); };
+})();
+</script>
+</body>
+</html>

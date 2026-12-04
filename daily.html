@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thử thách hôm nay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --sky:#bfe6ff; --sky2:#e9f7ff;
+  --ink:#1d2a44; --muted:#55627d; --card:#ffffff; --line:#d7e3f2;
+  --red:#ff5a5f; --orange:#ff9f1c; --yellow:#ffd23f; --green:#2bb673; --blue:#2f80ed; --purple:#8e5cf7;
+  --ok:#22a861; --okbg:#dcf7e8; --bad:#e5484d; --badbg:#ffe3e3;
+  --display:'Baloo 2',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(180deg,#ffe2b8 0%,#fff3e0 50%,#f4fbe9 100%) fixed;background-color:#fff3e0;
+  color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:620px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.1}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.homeback{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--card);
+  color:var(--ink);text-decoration:none;font-weight:800;font-size:1.05rem;box-shadow:0 4px 0 rgba(29,42,68,.14)}
+.homeback:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(29,42,68,.14)}
+.top .sp{flex:1}
+.flame{display:inline-flex;align-items:center;gap:4px;font-family:var(--display);font-weight:800;font-size:1.3rem;background:var(--card);
+  border-radius:999px;padding:6px 14px;box-shadow:0 4px 0 rgba(29,42,68,.14)}
+.flame.off{filter:grayscale(1);opacity:.7}
+.snd{width:48px;height:48px;border-radius:50%;background:var(--card);font-size:1.4rem;box-shadow:0 4px 0 rgba(29,42,68,.14)}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 6px 0 rgba(29,42,68,.12)}
+.intro{text-align:center}
+.intro .big{font-size:72px;line-height:1}
+.intro h1{font-size:clamp(2rem,8vw,2.6rem);color:#e8590c;margin-top:4px}
+.intro p{color:var(--muted);font-weight:700;margin:8px 0}
+.week{display:flex;justify-content:center;gap:6px;margin:14px 0}
+.week div{width:42px;text-align:center;font-weight:800;font-size:.78rem;color:var(--muted)}
+.week span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f1f4f9;font-size:1.3rem;margin-bottom:2px;border:3px solid transparent}
+.week .on span{background:#ffe8cc}
+.week .today span{border-color:var(--orange)}
+.rules{text-align:left;background:#fff8ec;border-radius:16px;padding:10px 14px;font-weight:700;color:#7a4b00;margin:10px 0}
+.rules div{padding:2px 0}
+.btn{display:block;width:100%;margin-top:12px;padding:14px;border-radius:18px;background:var(--orange);color:#fff;font-family:var(--display);
+  font-weight:800;font-size:1.4rem;box-shadow:0 5px 0 #d97706}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d97706}
+.btn.blue{background:var(--blue);box-shadow:0 5px 0 #1f5fb8}
+.btn.green{background:var(--green);box-shadow:0 5px 0 #1a8a55}
+.btn.ghost{background:#e9eef7;color:var(--ink);box-shadow:0 5px 0 #c5cfdf}
+.row2{display:flex;gap:10px}
+.row2 .btn{flex:1;font-size:1.15rem}
+/* game */
+.gbar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gbar .t{flex:1;min-width:0;font-family:var(--display);font-weight:800;font-size:1.25rem;white-space:nowrap}
+.combo{font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;background:linear-gradient(90deg,#ff6b6b,#ff9f1c);
+  border-radius:999px;padding:3px 12px;visibility:hidden}
+.combo.on{visibility:visible;animation:pop .35s}
+.score{font-family:var(--display);font-weight:800;font-size:1.15rem;background:var(--yellow);padding:4px 12px;border-radius:999px}
+.prog{height:12px;border-radius:999px;background:rgba(255,255,255,.85);overflow:hidden;margin-bottom:12px;border:2px solid #fff}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:999px;transition:width .3s}
+.qnum{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.unit{display:inline-block;font-size:.75rem;font-weight:800;color:#fff;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:1px}
+.emo{font-size:min(4.6rem,15vw);text-align:center;line-height:1.1;margin:6px 0}
+.qtext{font-size:1.35rem;font-weight:800;margin:8px 0 4px;line-height:1.35}
+.qtext .blank{display:inline-block;min-width:64px;border-bottom:4px solid var(--orange);text-align:center;color:var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opts.one{grid-template-columns:1fr}
+.opt{padding:14px 10px;border-radius:16px;background:#f3f7fd;border:3px solid var(--line);font-weight:800;font-size:1.1rem;text-align:center;min-height:58px}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#11663b}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:#9b1c20;animation:shake .4s}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:16px;font-weight:700}
+.feedback.ok{background:var(--okbg);color:#11663b}
+.feedback.bad{background:#fff4e0;color:#7a4b00}
+/* end */
+.end{text-align:center;animation:pop .4s}
+.end .stars{font-size:3.2rem;letter-spacing:6px;margin:4px 0}
+.end h2{font-size:2rem}
+.gain{display:inline-block;margin:10px 0 0;font-family:var(--display);font-weight:800;font-size:1.6rem;color:#7a4b00;
+  background:linear-gradient(180deg,#fff3c4,#ffe27a);border-radius:999px;padding:4px 20px;box-shadow:0 4px 0 #e9b800}
+.bigflame{font-family:var(--display);font-weight:800;font-size:1.5rem;margin-top:14px}
+.bigflame b{font-size:2.6rem;display:block;line-height:1;animation:burn 1s ease-in-out infinite alternate}
+.ms{margin-top:10px;background:#ffe8cc;color:#8a3b00;border-radius:16px;padding:10px;font-weight:800}
+.newb{margin-top:12px;background:#efe6ff;border-radius:16px;padding:10px;font-weight:800;color:#4b2a9e}
+.newb .ic{font-size:2rem;display:inline-block;margin:0 4px;animation:pop .5s}
+.review{text-align:left;margin-top:12px;font-size:.95rem;background:#f6f9ff;border-radius:14px;padding:10px 14px;max-height:220px;overflow:auto}
+.review div{padding:4px 0;border-bottom:1px solid var(--line)}
+.review div:last-child{border:0}
+.note{color:var(--muted);font-weight:700;margin:8px 0 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes burn{from{transform:scale(1)}to{transform:scale(1.15)}}
+@media (max-width:460px){ body{font-size:16px} .qtext{font-size:1.2rem} .opt{font-size:1rem;padding:12px 8px} .week{gap:3px} .week div,.week span{width:38px} .week span{height:38px} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<canvas id="confetti"></canvas>
+<script>/* Luôn tải lessons.js mới nhất (tránh app/trình duyệt dùng bản cũ trong bộ nhớ đệm) */document.write('<script src="lessons.js?t='+Date.now()+'"><\/script>');</script>
+<script>
+/* ===== NGÂN HÀNG CÂU HỎI (sinh tự động từ các game Unit 5–8) =====
+   Mỗi câu: [unit, emoji, câu hỏi (___ = chỗ trống), [đáp án đúng, ...đáp án sai], gợi ý tiếng Việt] */
+/*BANK*/
+window.DAILY_BANK = [
+[5,"👨‍✈️","“phi công” là gì?",["pilot","mechanic","firefighter","artist"],"pilot = phi công"],
+[5,"👩‍⚕️","“bác sĩ” là gì?",["doctor","pilot","firefighter","mechanic"],"doctor = bác sĩ"],
+[5,"👨‍🏫","“giáo viên” là gì?",["teacher","singer","firefighter","builder"],"teacher = giáo viên"],
+[5,"🧑‍🚒","“lính cứu hỏa” là gì?",["firefighter","artist","doctor","farmer"],"firefighter = lính cứu hỏa"],
+[5,"👨‍🍳","“đầu bếp” là gì?",["cook","dentist","mechanic","pilot"],"cook = đầu bếp"],
+[5,"👩‍🌾","“nông dân” là gì?",["farmer","vet","cook","astronaut"],"farmer = nông dân"],
+[5,"👮","“cảnh sát” là gì?",["police officer","teacher","dentist","vet"],"police officer = cảnh sát"],
+[5,"🧑‍🚀","“phi hành gia” là gì?",["astronaut","vet","firefighter","cook"],"astronaut = phi hành gia"],
+[5,"🧑‍🎤","“ca sĩ” là gì?",["singer","teacher","mechanic","dentist"],"singer = ca sĩ"],
+[5,"🩺🐶","“bác sĩ thú y” là gì?",["vet","builder","mechanic","doctor"],"vet = bác sĩ thú y"],
+[5,"🦷","“nha sĩ” là gì?",["dentist","cook","farmer","artist"],"dentist = nha sĩ"],
+[5,"🧑‍🔧","“thợ máy” là gì?",["mechanic","singer","firefighter","builder"],"mechanic = thợ máy"],
+[5,"🧑‍🎨","“họa sĩ” là gì?",["artist","vet","astronaut","mechanic"],"artist = họa sĩ"],
+[5,"👷","“thợ xây” là gì?",["builder","cook","astronaut","pilot"],"builder = thợ xây"],
+[5,"📚","“đọc sách” là gì?",["reading books","singing","playing football","surfing the internet"],"reading books = đọc sách"],
+[5,"🏊","“bơi lội” là gì?",["swimming","playing computer games","fishing","reading books"],"swimming = bơi lội"],
+[5,"🚴","“đạp xe” là gì?",["cycling","fishing","playing computer games","flying a kite"],"cycling = đạp xe"],
+[5,"⚽","“chơi bóng đá” là gì?",["playing football","cycling","surfing the internet","playing computer games"],"playing football = chơi bóng đá"],
+[5,"🎨","“vẽ tranh” là gì?",["drawing pictures","swimming","reading books","cycling"],"drawing pictures = vẽ tranh"],
+[5,"🎸","“chơi đàn ghi-ta” là gì?",["playing the guitar","reading books","flying a kite","drawing pictures"],"playing the guitar = chơi đàn ghi-ta"],
+[5,"💻","“lướt mạng” là gì?",["surfing the internet","dancing","fishing","reading books"],"surfing the internet = lướt mạng"],
+[5,"🎣","“câu cá” là gì?",["fishing","singing","dancing","drawing pictures"],"fishing = câu cá"],
+[5,"💃","“nhảy múa” là gì?",["dancing","drawing pictures","playing football","reading books"],"dancing = nhảy múa"],
+[5,"🎮","“chơi điện tử” là gì?",["playing computer games","reading books","playing football","surfing the internet"],"playing computer games = chơi điện tử"],
+[5,"🪁","“thả diều” là gì?",["flying a kite","fishing","playing computer games","surfing the internet"],"flying a kite = thả diều"],
+[5,"🎤","“ca hát” là gì?",["singing","fishing","reading books","surfing the internet"],"singing = ca hát"],
+[5,"🏢","“tòa tháp / tòa nhà cao” là gì?",["tower","mountains","address","island"],"tower = tòa tháp / tòa nhà cao"],
+[5,"🏠","“ngôi nhà” là gì?",["house","street","mountains","tower"],"house = ngôi nhà"],
+[5,"🏙️","“thành phố” là gì?",["city","flat","island","village"],"city = thành phố"],
+[5,"🛣️","“con phố / đường” là gì?",["street","province","theme park","address"],"street = con phố / đường"],
+[5,"🔢🏢","“tầng (nhà)” là gì?",["floor","theme park","house","address"],"floor = tầng (nhà)"],
+[5,"📮","“địa chỉ” là gì?",["address","village","street","flat"],"address = địa chỉ"],
+[5,"🏬","“căn hộ” là gì?",["flat","island","house","province"],"flat = căn hộ"],
+[5,"🗺️","“tỉnh” là gì?",["province","flat","village","island"],"province = tỉnh"],
+[5,"🏡","“ngôi làng” là gì?",["village","tower","floor","theme park"],"village = ngôi làng"],
+[5,"🏝️","“hòn đảo” là gì?",["island","house","village","province"],"island = hòn đảo"],
+[5,"⛰️","“núi” là gì?",["mountains","island","flat","village"],"mountains = núi"],
+[5,"🎢","“công viên giải trí” là gì?",["theme park","floor","island","street"],"theme park = công viên giải trí"],
+[5,"🗼🍣","I'm from Japan. I'm ___.",["Japanese","Chinese","Vietnamese","Mexican"],""],
+[5,"🍜⭐","I'm from Viet Nam. I'm ___.",["Vietnamese","Italian","American","Chinese"],""],
+[5,"💂☕","She's from England. She's ___.",["English","American","Vietnamese","Japanese"],""],
+[5,"🗽🍔","He's from America. He's ___.",["American","Mexican","French","Japanese"],""],
+[5,"🦘🐨","They're from Australia. They're ___.",["Australian","Korean","French","Vietnamese"],""],
+[5,"🥢🐼","He's from China. He's ___.",["Chinese","French","Korean","American"],""],
+[5,"🥐🗼","She's from France. She's ___.",["French","Korean","Chinese","Italian"],""],
+[5,"🍙🎎","I'm from Korea. I'm ___.",["Korean","English","Vietnamese","Chinese"],""],
+[5,"🍕🛵","He's from Italy. He's ___.",["Italian","Mexican","Chinese","French"],""],
+[5,"🌮🌵","She's from Mexico. She's ___.",["Mexican","Chinese","English","Korean"],""],
+[5,"1️⃣","“một lần một tuần” là gì?",["once a week","three times a week","always","every day"],"once a week = một lần một tuần"],
+[5,"2️⃣","“hai lần một tuần” là gì?",["twice a week","always","sometimes","three times a week"],"twice a week = hai lần một tuần"],
+[5,"3️⃣","“ba lần một tuần” là gì?",["three times a week","never","often","sometimes"],"three times a week = ba lần một tuần"],
+[5,"💯","“luôn luôn” là gì?",["always","often","usually","never"],"always = luôn luôn"],
+[5,"👍","“thường xuyên” là gì?",["usually","sometimes","every day","once a week"],"usually = thường xuyên"],
+[5,"🙂","“thường” là gì?",["often","three times a week","twice a week","once a week"],"often = thường"],
+[5,"🤷","“thỉnh thoảng” là gì?",["sometimes","every day","never","twice a week"],"sometimes = thỉnh thoảng"],
+[5,"🚫","“không bao giờ” là gì?",["never","often","three times a week","usually"],"never = không bao giờ"],
+[5,"📅","“mỗi ngày” là gì?",["every day","always","often","sometimes"],"every day = mỗi ngày"],
+[5,"🤗","“tốt bụng” là gì?",["kind","helpful","lazy","friendly"],"kind = tốt bụng"],
+[5,"😃","“thân thiện” là gì?",["friendly","brave","clever","kind"],"friendly = thân thiện"],
+[5,"🤡","“vui tính, hài hước” là gì?",["funny","hard-working","brave","helpful"],"funny = vui tính, hài hước"],
+[5,"🙈","“nhút nhát” là gì?",["shy","lazy","brave","funny"],"shy = nhút nhát"],
+[5,"🧠","“thông minh” là gì?",["clever","shy","quiet","helpful"],"clever = thông minh"],
+[5,"🤝","“hay giúp đỡ” là gì?",["helpful","funny","quiet","brave"],"helpful = hay giúp đỡ"],
+[5,"💪","“chăm chỉ” là gì?",["hard-working","lazy","kind","brave"],"hard-working = chăm chỉ"],
+[5,"😴","“lười biếng” là gì?",["lazy","clever","helpful","funny"],"lazy = lười biếng"],
+[5,"🦁","“dũng cảm” là gì?",["brave","clever","shy","quiet"],"brave = dũng cảm"],
+[5,"🤫","“trầm lặng” là gì?",["quiet","hard-working","lazy","brave"],"quiet = trầm lặng"],
+[5,"","My parents ___ very tired after their trip to Newcastle.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","Those houses ___ built two hundred years ago.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","Last winter ___ the coldest winter in our region.",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","I ___ on a long trip to the USA two years ago.",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","My brother's letters ___ long and interesting.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","They ___ in the History Museum yesterday.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","Who ___ the best football player in Great Britain last year?",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","They ___ very happy at the party last night.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","The film ___ not interesting, so I switched off the TV.",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","The boys ___ very noisy at the lesson yesterday.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","There ___ many flowers in the schoolyard at this time last year.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","Who ___ the best sportsman in your class last month?",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","The girls ___ in the club two weeks ago.",["were","was"],"Số ít → was · Số nhiều / you → were"],
+[5,"","___ that man here last night?",["Was","Were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","Mrs. Toan ___ ill 3 days ago.",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","My sister ___ not well last Saturday, so she stayed at home.",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","My mum ___ in a hospital last week.",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","There ___ a lot of people at the party last night.",["was","were"],"Số ít → was · Số nhiều / you → were"],
+[5,"","Where are they from? – They ___ from Da Nang city.",["are","is","am","'s"],"They → are."],
+[5,"","What is her address? – It's Flat 25 on the fifth ___ of Lotte Tower.",["floor","road","street","city"],"the fifth floor = tầng 5."],
+[5,"","___ does she ___? – She lives in Ho Chi Minh city.",["Where / live","Where / lives","What / live","Where / from"],"Sau does dùng động từ nguyên mẫu: Where does she live?"],
+[5,"","They live ___ 230, Tran Hung Dao Street.",["at","in","on","the"],"Địa chỉ có số nhà → at."],
+[5,"","He lives ___ the third floor of Red Tower.",["on","the","at","in"],"on the ... floor (trên tầng mấy)."],
+[5,"","What do you want to be in the future? – I ___ to be a doctor.",["want","wants","wanting","am want"],"I want to be ..."],
+[5,"","My sister ___ to be a vet.",["wants","want","wanting","is want"],"She / my sister → wants."],
+[5,"","Why do you want to be a pilot? – ___ I want to fly a plane.",["Because","So","But","And"],"Why? → Because ..."],
+[5,"","How often do you surf the internet? – I surf the internet ___ a week.",["twice","two","second","both"],"twice = hai lần."],
+[5,"","Do you like playing football? – Yes, I ___.",["do","does","am","like"],"Do you...? → Yes, I do. / No, I don't."],
+[5,"","At the weekend, I ___ my grandparents.",["visit","visits","visiting","to visit"],"I + động từ nguyên mẫu."],
+[5,"","He is from Japan. He is ___.",["Japanese","Japan","English","Chinese"],"Japan → Japanese."],
+[5,"","Lan always helps her friends. She is very ___.",["helpful","lazy","shy","noisy"],"helpful = hay giúp đỡ."],
+[5,"","Where do you live? – I live ___ a flat in Hanoi.",["in","on","at","to"],"live in a flat / in Hanoi."],
+[5,"","What does your father do? – He ___ a firefighter.",["is","are","am","be"],"He → is."],
+[5,"","I ___ go swimming. I don't like water.",["never","always","usually","often"],"never = không bao giờ."],
+[6,"🍽️","“căng tin, nhà ăn” là gì?",["canteen","schoolyard","corridor","teachers' office"],"canteen = căng tin, nhà ăn"],
+[6,"📖","“phòng đọc” là gì?",["reading room","library","gym","hall"],"reading room = phòng đọc"],
+[6,"👩‍🏫","“phòng giáo viên” là gì?",["teachers' office","schoolyard","medical room","reading room"],"teachers' office = phòng giáo viên"],
+[6,"🩺","“phòng y tế” là gì?",["medical room","music room","library","corridor"],"medical room = phòng y tế"],
+[6,"🎭","“hội trường” là gì?",["hall","library","schoolyard","gym"],"hall = hội trường"],
+[6,"🌳","“sân trường” là gì?",["schoolyard","music room","hall","gym"],"schoolyard = sân trường"],
+[6,"📚","“thư viện” là gì?",["library","schoolyard","reading room","computer room"],"library = thư viện"],
+[6,"🏀","“phòng thể dục” là gì?",["gym","schoolyard","library","reading room"],"gym = phòng thể dục"],
+[6,"🎵","“phòng âm nhạc” là gì?",["music room","library","hall","teachers' office"],"music room = phòng âm nhạc"],
+[6,"💻","“phòng máy tính” là gì?",["computer room","hall","canteen","library"],"computer room = phòng máy tính"],
+[6,"🚪","“hành lang” là gì?",["corridor","music room","library","teachers' office"],"corridor = hành lang"],
+[6,"🖼️","“làm áp phích” là gì?",["make posters","ask questions","sing songs","take notes"],"make posters = làm áp phích"],
+[6,"📊","“thuyết trình” là gì?",["give presentations","practise speaking","read stories","sing songs"],"give presentations = thuyết trình"],
+[6,"🙋","“đặt câu hỏi” là gì?",["ask questions","take notes","sing songs","read stories"],"ask questions = đặt câu hỏi"],
+[6,"📝","“ghi chép” là gì?",["take notes","give presentations","sing songs","make posters"],"take notes = ghi chép"],
+[6,"🗣️","“luyện nói” là gì?",["practise speaking","read stories","ask questions","take notes"],"practise speaking = luyện nói"],
+[6,"📖","“đọc truyện” là gì?",["read stories","give presentations","sing songs","take notes"],"read stories = đọc truyện"],
+[6,"🎤","“hát” là gì?",["sing songs","practise speaking","ask questions","make posters"],"sing songs = hát"],
+[6,"❗","“quan trọng” là gì?",["important","exciting","difficult","boring"],"important = quan trọng"],
+[6,"🤩","“thú vị, hào hứng” là gì?",["exciting","difficult","easy","important"],"exciting = thú vị, hào hứng"],
+[6,"🥱","“nhàm chán” là gì?",["boring","fun","helpful","important"],"boring = nhàm chán"],
+[6,"🤝","“hữu ích, có ích” là gì?",["helpful","difficult","exciting","fun"],"helpful = hữu ích, có ích"],
+[6,"😄","“vui” là gì?",["fun","easy","helpful","boring"],"fun = vui"],
+[6,"🧩","“khó” là gì?",["difficult","boring","helpful","important"],"difficult = khó"],
+[6,"👌","“dễ” là gì?",["easy","helpful","boring","fun"],"easy = dễ"],
+[6,"⬆️","“đi thẳng” là gì?",["go straight","behind","between","go along"],"go straight = đi thẳng"],
+[6,"⬅️","“rẽ trái” là gì?",["turn left","behind","between","on the third floor"],"turn left = rẽ trái"],
+[6,"➡️","“rẽ phải” là gì?",["turn right","go straight","behind","between"],"turn right = rẽ phải"],
+[6,"🚶➡️","“đi qua” là gì?",["go past","opposite","between","next to"],"go past = đi qua"],
+[6,"👫","“bên cạnh” là gì?",["next to","opposite","between","go straight"],"next to = bên cạnh"],
+[6,"↔️","“ở giữa” là gì?",["between","go past","next to","go straight"],"between = ở giữa"],
+[6,"🔄","“đối diện” là gì?",["opposite","behind","go straight","turn left"],"opposite = đối diện"],
+[6,"🔙","“phía sau” là gì?",["behind","opposite","turn right","go straight"],"behind = phía sau"],
+[6,"📐","“ở góc” là gì?",["on the corner","go straight","go along","opposite"],"on the corner = ở góc"],
+[6,"🔢🏢","“ở tầng ba” là gì?",["on the third floor","turn right","between","go straight"],"on the third floor = ở tầng ba"],
+[6,"🛤️","“đi dọc theo” là gì?",["go along","between","turn right","on the third floor"],"go along = đi dọc theo"],
+[6,"","The music room is ___ the third floor.",["on","next to","at","behind"],"on the third floor = ở tầng ba."],
+[6,"","___ can I get there? – By train.",["How","Where","Who","How often"],"Hỏi phương tiện / cách đi → How."],
+[6,"","I would ___ to be a doctor.",["like","likes","liked","liking"],"would + động từ nguyên mẫu: would like."],
+[6,"","The restaurant is on the corner ___ the street.",["of","on","at","to"],"on the corner of … = ở góc của …"],
+[6,"","His house is ___ to the school.",["next","opposite","behind","far"],"next to = bên cạnh (có “to” phía sau)."],
+[6,"","___ the computer room? – It's ___ the third floor.",["Where's - on","Where - on","What - on","Which - on"],"Where's (= Where is) the computer room? – It's on the third floor."],
+[6,"","Let's go ___ foot.",["on","by","at","with"],"on foot = đi bộ (còn by bus, by train…)."],
+[6,"","___ is he from? – He's from Japan.",["Where","What","When","How"],"Hỏi quê quán → Where … from?"],
+[6,"","Go out of this supermarket, then ___ right. The cinema is next to the bookshop.",["turn","walk","get","go"],"turn right = rẽ phải."],
+[6,"","How can I get to the pharmacy? – You can walk ___ 10 minutes.",["for","in","with","on"],"walk for 10 minutes = đi bộ trong 10 phút."],
+[6,"","How can I get to the gym? – Go ___ the library. It's on the left.",["past","pass","at","in"],"go past = đi qua."],
+[6,"","What do you do in English class? – I ___ posters.",["make","makes","making","do"],"I + động từ nguyên mẫu: I make posters."],
+[6,"","I like giving presentations. It's ___.",["exciting","boring","sad","tired"],"Thích → exciting (thú vị)."],
+[6,"","I don't like taking notes. It's ___.",["boring","exciting","fun","helpful"],"Không thích → boring (chán)."],
+[6,"","What ___ she do in English class? – She asks questions.",["does","do","is","are"],"She → does."],
+[6,"","Practising speaking is very ___. It helps me speak English well.",["helpful","boring","lazy","noisy"],"helpful = có ích."],
+[6,"","It's on ___ second floor.",["the","straight","does","goes"],""],
+[6,"","He ___ from England. He's English.",["is","would","Why","goes"],""],
+[6,"","What ___ you like to be in the future?",["would","is","between","likes"],""],
+[6,"","Turn right and then go ___ ahead.",["straight","Why","goes","would"],""],
+[6,"","The cinema is ___ the school and the supermarket.",["between","What's","Because","clever"],""],
+[6,"","He ___ playing football in his free time.",["likes","would","What's","Because"],""],
+[6,"","My mother often ___ for a walk at the weekend.",["goes","What's","would","straight"],""],
+[6,"","What's he like? – He's ___ and helpful.",["clever","the","likes","straight"],""],
+[6,"","___ your address?",["What's","is","the","goes"],""],
+[6,"","What ___ your father do? – He's a doctor.",["does","the","goes","likes"],""],
+[6,"","___ would you like to be a teacher?",["Why","clever","Because","the"],""],
+[6,"","___ I would like to teach English to children.",["Because","does","goes","is"],""],
+[6,"","Pat usually cooks dinner ___.",["in the evening","now"],"usually + cooks (hiện tại đơn) → thói quen: in the evening."],
+[6,"","Alex is wearing a blue jacket ___.",["today","on Mondays"],"is wearing (đang) → today."],
+[6,"","Sam drives to work ___.",["every morning","at the moment"],"drives (hiện tại đơn) → every morning."],
+[6,"","They play tennis ___.",["on Tuesdays","now"],"play (hiện tại đơn) → on Tuesdays."],
+[6,"","I always drink milk ___.",["in the morning","today"],"always drink → thói quen: in the morning."],
+[6,"","They are watching TV ___.",["now","at the weekend"],"are watching (đang) → now."],
+[6,"","Katy walks to school ___.",["every day","at the moment"],"walks (hiện tại đơn) → every day."],
+[6,"","She often plays football in the park ___.",["at the weekend","right now"],"often plays → at the weekend."],
+[6,"","I am doing my homework ___.",["at present","on Sunday"],"am doing (đang) → at present."],
+[6,"","The baby is sleeping ___.",["now","in the morning"],"is sleeping (đang) → now."],
+[7,"🏃","“đi chạy bộ” là gì?",["going jogging","doing yoga","having a picnic","baking cakes"],"going jogging = đi chạy bộ"],
+[7,"🐕","“dắt chó đi dạo” là gì?",["walking the dog","baking cakes","watering flowers","having a picnic"],"walking the dog = dắt chó đi dạo"],
+[7,"💻","“dùng máy tính” là gì?",["using a computer","walking the dog","playing the violin","going jogging"],"using a computer = dùng máy tính"],
+[7,"🌷","“tưới hoa” là gì?",["watering flowers","playing the violin","walking the dog","having a picnic"],"watering flowers = tưới hoa"],
+[7,"🧺","“đi dã ngoại” là gì?",["having a picnic","baking cakes","playing the violin","using a computer"],"having a picnic = đi dã ngoại"],
+[7,"🧁","“nướng bánh” là gì?",["baking cakes","watering flowers","going jogging","doing yoga"],"baking cakes = nướng bánh"],
+[7,"🎻","“chơi đàn vi-ô-lông” là gì?",["playing the violin","doing yoga","walking the dog","watering flowers"],"playing the violin = chơi đàn vi-ô-lông"],
+[7,"🧘","“tập yoga” là gì?",["doing yoga","playing the violin","walking the dog","watering flowers"],"doing yoga = tập yoga"],
+[7,"💯","“luôn luôn” là gì?",["always","never","twice a week","three times a week"],"always = luôn luôn"],
+[7,"👍","“thường xuyên” là gì?",["usually","often","always","sometimes"],"usually = thường xuyên"],
+[7,"🔁","“thường” là gì?",["often","usually","always","twice a week"],"often = thường"],
+[7,"🤷","“thỉnh thoảng” là gì?",["sometimes","never","often","in the morning"],"sometimes = thỉnh thoảng"],
+[7,"🚫","“không bao giờ” là gì?",["never","in the morning","three times a week","usually"],"never = không bao giờ"],
+[7,"1️⃣","“một lần một tuần” là gì?",["once a week","every day","usually","three times a week"],"once a week = một lần một tuần"],
+[7,"2️⃣","“hai lần một tuần” là gì?",["twice a week","once a week","often","at the weekend"],"twice a week = hai lần một tuần"],
+[7,"3️⃣","“ba lần một tuần” là gì?",["three times a week","usually","every day","in the morning"],"three times a week = ba lần một tuần"],
+[7,"📆","“mỗi ngày” là gì?",["every day","at the weekend","twice a week","always"],"every day = mỗi ngày"],
+[7,"🌅","“vào buổi sáng” là gì?",["in the morning","never","usually","three times a week"],"in the morning = vào buổi sáng"],
+[7,"🎉","“vào cuối tuần” là gì?",["at the weekend","twice a week","sometimes","always"],"at the weekend = vào cuối tuần"],
+[7,"","The cakes ___ so tasty.",["are","am","is"],"The cakes (số nhiều) → are."],
+[7,"","Her name ___ Jennifer.",["is","am","are"],"Her name (số ít) → is."],
+[7,"","The pens ___ on the table.",["are","am","is"],"The pens (số nhiều) → are."],
+[7,"","I ___ a student.",["am","is","are"],"I → am."],
+[7,"","My mother ___ a teacher.",["is","am","are"],"My mother = she → is."],
+[7,"","Kate's sisters ___ very pretty.",["are","am","is"],"sisters (số nhiều) → are."],
+[7,"","You ___ my best friend.",["are","am","is"],"You → are."],
+[7,"","Are your parents at home? No, they ___.",["aren't","am","is"],"Câu trả lời “No” → phủ định: No, they aren't."],
+[7,"","The books ___ interesting.",["are","am","is"],"The books (số nhiều) → are."],
+[7,"","Your cat ___ so cute.",["is","am","are"],"Your cat (số ít) → is."],
+[7,"","My brother ___ on holiday.",["is","am","are"],"My brother = he → is."],
+[7,"","Mary and Jane ___ at the park.",["are","am","is"],"Mary and Jane = they → are."],
+[7,"","My favourite colour ___ blue.",["is","am","are"],"colour (số ít) → is."],
+[7,"","They ___ doctors.",["are","am","is"],"They → are."],
+[7,"","I ___ to school today.",["go","goes"],"I → động từ nguyên mẫu."],
+[7,"","Your sister ___ pretty.",["looks","look"],"Your sister = she → thêm s."],
+[7,"","We often ___ dinner in the dining room.",["eat","eats"],"We → động từ nguyên mẫu."],
+[7,"","They ___ watching TV.",["like","likes"],"They → động từ nguyên mẫu."],
+[7,"","Peter and Tom ___ books in the library.",["read","reads"],"Peter and Tom = they → nguyên mẫu."],
+[7,"","Mr. Lam ___ at school.",["works","work"],"Mr. Lam = he → thêm s."],
+[7,"","She ___ a new dress.",["wears","wear"],"She → thêm s."],
+[7,"","The students ___ English.",["learn","learns"],"The students (số nhiều) → nguyên mẫu."],
+[7,"","We ___ at the party.",["dance","dances"],"We → động từ nguyên mẫu."],
+[7,"","Sandra ___ to music.",["listens","listen"],"Sandra = she → thêm s."],
+[7,"","My brother ___ his bike at the park.",["rides","ride"],"My brother = he → thêm s."],
+[7,"","My mother ___ in a primary school.",["teaches","teach"],"My mother = she; teach tận cùng ch → thêm es."],
+[7,"","My students ___ English.",["love","loves"],"My students (số nhiều) → nguyên mẫu."],
+[7,"","His big sister ___ homework in the evenings.",["does","do"],"His big sister = she → do thành does."],
+[7,"","I ___ a big house.",["have","has"],"I → have (he/she/it mới dùng has)."],
+[7,"","He usually ___ to school.",["walks","walk","walking"],"He + usually → walks."],
+[7,"","Paul ___ of Daisy in Maths lesson.",["thinks","thinkes","think"],"Paul = he → thinks (think không tận cùng s/sh/ch/x/o → chỉ thêm s)."],
+[7,"","The baby ___ to reach his toes.",["tries","try","trys"],"try: phụ âm + y → tries."],
+[7,"","Mum ___ a fairy tale to her son.",["tells","tell","teller"],"Mum = she → tells."],
+[7,"","Tim and Kim never ___ a contest.",["win","wins","wines"],"Tim and Kim = they → win."],
+[7,"","Bobby ___ a bath.",["has","haves","have"],"Bobby = he → has."],
+[7,"","Linda ___ a song on a school contest.",["sings","singers","sing"],"Linda = she → sings."],
+[7,"","Lucy ___ at herself in the mirror.",["looks","look","looking"],"Lucy = she → looks."],
+[7,"","Mina ___ the flowers twice a week.",["waters","water","wateres"],"Mina = she → waters."],
+[7,"","Nina ___ happy.",["is","am","are"],"Nina = she → is."],
+[7,"","Lisa ___ a letter to her friend.",["writes","write","writees"],"Lisa = she → writes."],
+[7,"","His mother ___ the newspaper.",["reads","read","reading"],"His mother = she → reads."],
+[7,"🪥","Nick ___ his teeth every day.",["brushes","brush","brushs","brushing"],"Nick = he; brush tận cùng sh → brushes."],
+[7,"🪁","They ___ their kites every afternoon.",["fly","flies","flys","flying"],"They → nguyên mẫu: fly."],
+[7,"👨‍🏫","We ___ English lesson on Wednesdays.",["have","has","haves","having"],"We → have."],
+[7,"🧹","My mother ___ the house every day.",["cleans","clean","cleanes","cleaning"],"My mother = she → cleans."],
+[7,"📝","Johnny ___ his homework after dinner.",["does","do","dos","doing"],"Johnny = he → do thành does."],
+[7,"🌷","Grandpa ___ the flowers every morning.",["waters","water","wateres","watering"],"Grandpa = he → waters."],
+[7,"🎻","Lucy ___ the violin twice a week.",["plays","play","plaies","playing"],"Lucy = she; play (nguyên âm + y) → plays."],
+[7,"🐕","I ___ the dog after school.",["walk","walks","walkes","walking"],"I → nguyên mẫu: walk."],
+[7,"🧁","My aunt ___ cakes at the weekend.",["bakes","bake","bakies","baking"],"My aunt = she → bakes."],
+[7,"🧘","My parents ___ yoga in the morning.",["do","does","dos","doing"],"My parents = they → do."],
+[8,"🖼️","“làm áp phích” là gì?",["make posters","ask questions","take notes","give presentations"],"make posters = làm áp phích"],
+[8,"📝","“ghi chép” là gì?",["take notes","make posters","ask questions","practise speaking"],"take notes = ghi chép"],
+[8,"🙋","“đặt câu hỏi” là gì?",["ask questions","make posters","practise speaking","give presentations"],"ask questions = đặt câu hỏi"],
+[8,"📊","“thuyết trình” là gì?",["give presentations","ask questions","make posters","take notes"],"give presentations = thuyết trình"],
+[8,"🗣️","“luyện nói” là gì?",["practise speaking","take notes","ask questions","make posters"],"practise speaking = luyện nói"],
+[8,"🤝","“hữu ích, có ích” là gì?",["helpful","exciting","important","boring"],"helpful = hữu ích, có ích"],
+[8,"🤩","“thú vị, hào hứng” là gì?",["exciting","important","boring","helpful"],"exciting = thú vị, hào hứng"],
+[8,"🥱","“nhàm chán” là gì?",["boring","helpful","exciting","important"],"boring = nhàm chán"],
+[8,"❗","“quan trọng” là gì?",["important","boring","exciting","helpful"],"important = quan trọng"],
+[8,"🏛️","“bảo tàng khoa học” là gì?",["science museum","spacesuits","rockets","planets"],"science museum = bảo tàng khoa học"],
+[8,"🚀","“tên lửa” là gì?",["rockets","museum worker","planets","spacesuits"],"rockets = tên lửa"],
+[8,"🧑‍🚀","“bộ đồ du hành vũ trụ” là gì?",["spacesuits","rockets","museum worker","planets"],"spacesuits = bộ đồ du hành vũ trụ"],
+[8,"🧑‍💼","“nhân viên bảo tàng” là gì?",["museum worker","planets","rockets","spacesuits"],"museum worker = nhân viên bảo tàng"],
+[8,"🪐","“các hành tinh” là gì?",["planets","science museum","spacesuits","rockets"],"planets = các hành tinh"],
+[8,"","What do you do in English class? – I ___ posters.",["make","makes","making","do"],"I + động từ nguyên mẫu: I make posters."],
+[8,"","What does he do in Science class? – He ___ notes.",["takes","take","taking","is take"],"He → thêm s: He takes notes."],
+[8,"","Is it helpful? – Yes, ___.",["it is","it isn't","I do","it does"],"Is it…? → Yes, it is. / No, it isn't."],
+[8,"","Is it boring? – No, it isn't. It's ___.",["exciting","boring","tired","sad"],"Không chán → It's exciting (thú vị)."],
+[8,"","What ___ she do in English class? – She gives presentations.",["does","do","is","are"],"She → What does she do…?"],
+[8,"","We ___ questions in English class.",["ask","asks","asking","are ask"],"We + động từ nguyên mẫu: ask."],
+[8,"","She ___ speaking in English class.",["practises","practise","practising","is practise"],"She → thêm s: practises."],
+[8,"","Practising speaking is ___. It helps me speak English well.",["helpful","boring","lazy","noisy"],"Giúp mình nói tốt → helpful (có ích)."],
+[8,"","Is it important? – No, ___.",["it isn't","it is","it doesn't","I don't"],"No → No, it isn't."],
+[8,"","At the science museum, we can see rockets and ___.",["planets","posters","notes","questions"],"Bảo tàng khoa học: rockets (tên lửa), planets (hành tinh)."],
+[8,"","Astronauts wear ___.",["spacesuits","rockets","planets","posters"],"spacesuits = bộ đồ du hành vũ trụ."],
+[8,"","The ___ tells us about the rockets in the museum.",["museum worker","planet","spacesuit","poster"],"museum worker = nhân viên bảo tàng."],
+[8,"","Mark ___ like salad.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Bella ___ eat watermelon.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Mark and I ___ drink tea.",["don't","doesn't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","My mother ___ drink wine.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","David and Nick ___ like peas.",["don't","doesn't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Bill ___ play tennis every Sunday.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Tim ___ grow flowers in the garden.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Kate ___ like to eat fish.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Sue ___ wear long dresses.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","I ___ like to get up early.",["don't","doesn't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","My brothers ___ like to drink milk.",["don't","doesn't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Pam ___ go to the gym.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","They ___ understand this rule.",["don't","doesn't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","Mary ___ travel to France.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","My mum ___ sell flowers.",["doesn't","don't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","I ___ talk to him.",["don't","doesn't"],"he / she / it → doesn't · I / you / we / they → don't"],
+[8,"","___ you like salad?",["Do","Does"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ Paul like peas?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ they eat bananas?",["Do","Does"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ Grace drink juice?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ your cat drink milk?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ Kate help her mother every day?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ you listen to rock music?",["Do","Does"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ Tom know all the computer games?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ they go to the zoo on Sunday?",["Do","Does"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ you like to draw animals?",["Do","Does"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ your brother drive his car well?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ the boys like to plant flowers?",["Do","Does"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ Ben want to find his friends?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ you often call your friends?",["Do","Does"],"Does + he / she / it · Do + I / you / we / they"],
+[8,"","___ your sister wear nice dresses?",["Does","Do"],"Does + he / she / it · Do + I / you / we / they"]
+];
+/*END BANK*/
+</script>
+<script>
+(function(){
+"use strict";
+const N = 10;                                   // số câu mỗi ngày
+const UNIT_COLOR = {};
+(window.VH_LESSONS||[]).forEach(l=>{ if(l.subject==="english") UNIT_COLOR[l.unit]=l.color; });
+const PRAISE = ["Great job! 🎉","Excellent! 🌟","Super! 🚀","Well done! 👏","Awesome! 🤩","Perfect! 💯","Fantastic! 🎈"];
+const OOPS = ["Chưa đúng rồi, chọn lại nhé! 💪","Oops! Thử đáp án khác nào!","Gần đúng rồi! Chọn lại nhé!"];
+const WD = ["CN","T2","T3","T4","T5","T6","T7"];
+
+const app = document.getElementById("app");
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const starStr = n => "⭐".repeat(n)+"☆".repeat(3-n);
+const myName = () => (window.VH_myName && VH_myName()) || "";
+
+/* Âm thanh: trong app theo nút 🔊 của app; trên trình duyệt có nút riêng */
+const IN_APP = (()=>{ try{ return !!(window.AndroidApp && typeof AndroidApp.isMuted==="function"); }catch(e){ return false; } })();
+let mute = false;
+try{ mute = IN_APP ? !!AndroidApp.isMuted() : localStorage.getItem("vh.mute")==="1"; }catch(e){}
+let actx=null;
+function tone(f,dur,type,when,vol){
+  if(mute) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended") actx.resume();
+    const t=actx.currentTime+(when||0), o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(vol||.18,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+const sfx = {
+  ok(){ tone(660,.12,"triangle",0); tone(880,.12,"triangle",.1); tone(1320,.25,"triangle",.2); },
+  combo(){ [784,988,1175,1568].forEach((f,i)=>tone(f,.12,"triangle",i*.07)); },
+  bad(){ tone(220,.25,"sawtooth",0,.12); tone(160,.3,"sawtooth",.15,.1); },
+  click(){ tone(520,.06,"square",0,.06); },
+  win(){ [523,659,784,1046,1318].forEach((f,i)=>tone(f,.2,"triangle",i*.12)); }
+};
+let voice=null;
+function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); voice = vs.find(v=>/en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
+function speak(text){
+  if(mute||!text) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice? voice.lang : "en-GB"; if(voice) u.voice=voice; u.rate=.85; u.pitch=1.05;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* pháo giấy */
+const cv=document.getElementById("confetti"), cx=cv.getContext("2d");
+let parts=[], raf=0;
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cv.width=innerWidth; cv.height=innerHeight;
+  const cols=["#ff5a5f","#ff9f1c","#ffd23f","#2bb673","#2f80ed","#8e5cf7","#ff6fb5"];
+  for(let i=0;i<160;i++) parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:6+Math.random()*6,c:pick(cols)});
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});
+  parts=parts.filter(p=>p.y<cv.height+20);
+  raf = parts.length? requestAnimationFrame(loop) : 0;
+  if(!raf) cx.clearRect(0,0,cv.width,cv.height);
+}
+
+function topbar(){
+  const st = VH_streak();
+  return `<div class="top">
+    <a class="homeback" href="./">← Chọn môn</a><span class="sp"></span>
+    <span class="flame ${st.cur?"":"off"}" title="Chuỗi ngày học">🔥 ${st.cur}</span>
+    ${IN_APP?"":`<button class="snd" id="snd" aria-label="${mute?"Bật":"Tắt"} âm thanh">${mute?"🔇":"🔊"}</button>`}
+  </div>`;
+}
+function bindSnd(redraw){
+  const b=document.getElementById("snd");
+  if(b) b.onclick=()=>{ mute=!mute; try{localStorage.setItem("vh.mute",mute?"1":"0");}catch(e){} redraw(); if(!mute) sfx.ok(); };
+}
+
+/* ===== MÀN HÌNH ĐẦU ===== */
+function intro(){
+  const st = VH_streak(), data = VH_daily(), set = {};
+  data.days.forEach(x=>set[x]=1);
+  const week = [];
+  for(let k=6;k>=0;k--){ const d=new Date(); d.setDate(d.getDate()-k); const key=VH_today(d);
+    week.push(`<div class="${set[key]?"on":""} ${k===0?"today":""}"><span>${set[key]?"🔥":k===0?"❔":"·"}</span>${k===0?"Nay":WD[d.getDay()]}</div>`); }
+  const nextMs = Object.keys(VH_STREAK_BONUS).map(Number).find(m=>m>st.cur);
+  const name = myName();
+  app.innerHTML = `${topbar()}
+    <div class="card intro">
+      <div class="big" aria-hidden="true">🎯</div>
+      <h1>Thử thách hôm nay</h1>
+      <p>${st.doneToday ? `✅ ${name?esc(name)+" đã":"Em đã"} hoàn thành hôm nay! Làm lại để luyện tập thêm nhé (không cộng sao).`
+         : st.cur ? `${name?esc(name)+" ơi, ":""}🔥 Em đang có chuỗi <b>${st.cur} ngày</b>. Làm hôm nay để giữ lửa nhé!`
+         : `${name?esc(name)+" ơi, ":""}làm Thử thách mỗi ngày để thắp lửa 🔥 nhé!`}</p>
+      <div class="week" aria-label="7 ngày gần nhất">${week.join("")}</div>
+      <div class="rules">
+        <div>📚 ${N} câu ôn tập trộn từ các Unit đã học</div>
+        <div>⭐ Lần đầu mỗi ngày: <b>sao × ${VH_DAILY_MULT}</b> (tối đa ${3*VH_DAILY_MULT}⭐)</div>
+        <div>🔥 Mốc chuỗi ngày: ${Object.entries(VH_STREAK_BONUS).map(([d,s])=>`${d} ngày +${s}⭐`).join(" · ")}</div>
+        ${nextMs?`<div>🎯 Còn <b>${nextMs-st.cur} ngày</b> nữa đến mốc ${nextMs} ngày!</div>`:""}
+      </div>
+      <button class="btn" id="go">${st.doneToday?"↻ Luyện tập thêm":"Bắt đầu ➜"}</button>
+    </div>`;
+  document.getElementById("go").onclick=()=>{ sfx.click(); play(); };
+  bindSnd(intro);
+}
+
+/* Chọn câu: trộn đều các Unit */
+function pickQuestions(){
+  const by = {};
+  shuffle(window.DAILY_BANK).forEach(q=>{ (by[q[0]]=by[q[0]]||[]).push(q); });
+  const units = shuffle(Object.keys(by)), out = [];
+  for(let i=0; out.length<N && i<200; i++){ const u=units[i%units.length]; if(by[u].length) out.push(by[u].pop()); }
+  return shuffle(out);
+}
+
+/* ===== CHƠI ===== */
+function play(){
+  const list = pickQuestions();
+  let i=0, score=0, combo=0, best=0; const log=[];
+  app.innerHTML = `<div class="gbar">
+      <button class="homeback" id="bk" aria-label="Thoát">✕</button>
+      <div class="t">🎯 Thử thách</div>
+      <span class="combo" id="cb"></span>
+      <div class="score">⭐ <span id="sc">0</span></div>
+    </div>
+    <div class="prog"><i id="pg"></i></div>
+    <div id="stage"></div>`;
+  document.getElementById("bk").onclick=()=>{ sfx.click(); try{speechSynthesis.cancel();}catch(e){} intro(); };
+  const stage=document.getElementById("stage");
+  const setProg=()=>{ document.getElementById("pg").style.width=(100*i/list.length)+"%"; document.getElementById("sc").textContent=score; };
+  const showCombo=()=>{ const c=document.getElementById("cb"); c.className="combo"; if(combo>=3){ void c.offsetWidth; c.textContent=`🔥 Combo x${combo}`; c.className="combo on"; } };
+  const step=()=>{
+    if(i>=list.length) return end(score,list.length,log,best);
+    const [u,emo,q,opts,hint]=list[i];
+    const ans=opts[0], sh=shuffle(opts);
+    const html=esc(q).replace(/___/g,'<span class="blank">?</span>');
+    const full = q.indexOf("___")>=0 ? q.replace("___",ans) : ans;
+    stage.innerHTML=`<div class="card">
+      <div class="qnum">Câu ${i+1}/${list.length}<span class="unit" style="background:${UNIT_COLOR[u]||"#888"}">Unit ${u}</span></div>
+      ${emo?`<div class="emo" aria-hidden="true">${emo}</div>`:""}
+      <div class="qtext">${html}</div>
+      <div class="opts ${sh.some(o=>o.length>18)?"one":""}">${sh.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <div id="fb"></div></div>`;
+    const btns=[...stage.querySelectorAll(".opt")];
+    /* Sai → chọn lại đến khi đúng; chỉ đúng ngay lần đầu mới được tính điểm */
+    let miss=false;
+    btns.forEach(b=>b.onclick=()=>{
+      const fb=document.getElementById("fb");
+      if(b.dataset.v===ans){
+        btns.forEach(x=>x.disabled=true); b.classList.add("ok");
+        speak(full);
+        let praise;
+        if(!miss){
+          score++; combo++; best=Math.max(best,combo);
+          combo>=3 ? sfx.combo() : sfx.ok();
+          praise = combo>=3 ? `${pick(PRAISE)} 🔥 ${combo} câu đúng liên tiếp!` : pick(PRAISE);
+        } else { sfx.ok(); praise = "Đúng rồi! 👍 Lần sau nhớ nhé!"; }
+        fb.innerHTML=`<div class="feedback ok">${praise}${hint?` <span style="font-weight:700">${esc(hint)}</span>`:""}</div>`;
+        i++; setProg(); showCombo();
+        setTimeout(step, hint||miss?1700:1100);
+      } else {
+        b.disabled=true; b.classList.add("bad"); sfx.bad();
+        if(!miss){ miss=true; combo=0; showCombo(); log.push([q,ans]); }
+        fb.innerHTML=`<div class="feedback bad">${pick(OOPS)}${hint?`<br>💡 ${esc(hint)}`:""}</div>`;
+      }
+    });
+  };
+  setProg(); step();
+}
+
+/* ===== KẾT QUẢ ===== */
+function end(score,total,log,best){
+  const r = VH_saveDaily(score,total);
+  const fresh = VH_newBadges(true);
+  try{ VH_reportAll(); VH_submitScore(); }catch(e){}
+  sfx.win(); confetti();
+  const name = myName();
+  const title = r.stars===3?"Xuất sắc!":r.stars===2?"Giỏi lắm!":"Cố lên!";
+  app.innerHTML = `${topbar()}
+    <div class="card end">
+      <div class="stars">${starStr(r.stars)}</div>
+      <h2>${title}${name?" "+esc(name)+"!":""}</h2>
+      <p style="font-weight:800;font-size:1.2rem;margin:6px 0 0">Đúng ${score} / ${total}${best>=3?` · Combo cao nhất 🔥${best}`:""}</p>
+      ${r.first ? `<div class="gain">+${r.bonus} ⭐</div>
+        <div class="bigflame"><b>🔥</b>Chuỗi ${r.streak.cur} ngày!</div>
+        ${r.milestone?`<div class="ms">🎉 Đạt mốc ${r.milestone} ngày liên tiếp: thưởng thêm ${VH_STREAK_BONUS[r.milestone]}⭐!</div>`:""}
+        <p class="note">Mai quay lại để giữ lửa nhé! 🔥</p>`
+      : `<p class="note">Hôm nay em đã nhận sao rồi. Lần này là luyện tập thêm 💪</p>`}
+      ${fresh.length?`<div class="newb">🏅 Huy hiệu mới!<br>${fresh.map(b=>`<span class="ic" title="${esc(b.name)}">${b.icon}</span>`).join("")}<br>${fresh.map(b=>esc(b.name)).join(" · ")}</div>`:""}
+      ${log.length?`<div class="review"><b>📝 Các câu cần nhớ:</b>${log.map(l=>`<div>${esc(l[0])} → <b style="color:var(--ok)">${esc(l[1])}</b></div>`).join("")}</div>`:""}
+      <div class="row2" style="margin-top:6px">
+        <a class="btn ghost" href="badges.html" style="text-decoration:none;text-align:center">🏅 Huy hiệu</a>
+        <button class="btn green" id="ag">↻ Luyện thêm</button>
+      </div>
+      <a class="btn" href="./" style="text-decoration:none;text-align:center">🏠 Về trang chính</a>
+    </div>`;
+  document.getElementById("ag").onclick=()=>{ sfx.click(); play(); };
+  bindSnd(()=>{ const s=document.getElementById("snd"); if(s){ s.textContent=mute?"🔇":"🔊"; } });
+  if(r.first) speak(r.stars===3?"Excellent!":r.stars===2?"Well done!":"Good try!");
+  window.scrollTo(0,0);
+}
+
+intro();
+})();
+</script>
+</body>
+</html>

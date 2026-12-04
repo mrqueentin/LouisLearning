@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mã khôi phục</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --ink:#1d2a44; --muted:#55627d; --card:#ffffff; --line:#d7e3f2;
+  --red:#ff5a5f; --orange:#ff9f1c; --yellow:#ffd23f; --green:#2bb673; --blue:#2f80ed; --purple:#8e5cf7;
+  --display:'Baloo 2',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(180deg,#bfe6ff 0%,#e9f7ff 55%,#f4fbe9 100%) fixed;background-color:#e9f7ff;
+  color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.homeback{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--card);
+  color:var(--ink);text-decoration:none;font-weight:800;font-size:1.05rem;box-shadow:0 4px 0 rgba(29,42,68,.14)}
+.homeback:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(29,42,68,.14)}
+.hero{text-align:center;margin:10px 0 14px}
+.hero .big{font-size:60px;line-height:1}
+.hero h1{font-family:var(--display);font-size:clamp(2rem,8vw,2.6rem);font-weight:800;margin:2px 0 0;line-height:1.05;color:var(--blue)}
+.hero p{margin:4px 0 0;color:var(--muted);font-weight:800}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 6px 0 rgba(29,42,68,.12);margin-bottom:16px}
+.card h2{font-family:var(--display);font-size:1.35rem;margin:0 0 6px}
+.card p{margin:6px 0;color:var(--muted);font-weight:700}
+.code{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,12vw,3.4rem);letter-spacing:.12em;text-align:center;color:#1f5fb8;
+  background:#eaf4ff;border:3px dashed #9cc7ff;border-radius:20px;padding:6px 10px;margin:10px 0;user-select:all}
+.status{text-align:center;font-weight:800;min-height:1.5em}
+.status.ok{color:#11663b}.status.bad{color:#b45309}
+.btn{display:block;width:100%;margin-top:10px;min-height:52px;border-radius:999px;font-family:var(--display);font-weight:800;font-size:1.2rem;color:#fff;
+  background:var(--blue);box-shadow:0 4px 0 #1f5fb8}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1f5fb8}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #1a8a55}
+.btn:disabled{background:#c9d3e0;box-shadow:0 4px 0 #aab6c6;cursor:default;transform:none}
+.tip{background:#fff8e1;border-radius:14px;padding:10px 12px;font-weight:700;color:#7a5a00;font-size:.95rem}
+input{width:100%;font:inherit;font-family:var(--display);font-size:1.8rem;font-weight:800;letter-spacing:.12em;text-align:center;text-transform:uppercase;
+  padding:8px;border-radius:16px;border:3px solid var(--line);margin-top:6px}
+input:focus{outline:none;border-color:var(--blue)}
+.result{margin-top:10px;font-weight:800;text-align:center;min-height:1.5em}
+.result.ok{color:#11663b}.result.bad{color:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(20,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:24px;padding:20px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.box h3{font-family:var(--display);font-size:1.4rem;margin:4px 0}
+.box p{margin:0 0 8px;color:var(--muted);font-weight:700}
+.box .q{font-family:var(--display);font-size:1.6rem;font-weight:800;margin:4px 0}
+.box input{font-size:1.4rem}
+.box .err{color:var(--red);font-weight:800;min-height:1.4em;margin:6px 0 0}
+.box .btns{display:flex;gap:10px;margin-top:8px}
+.box .btns button{flex:1;min-height:50px;font-weight:800;font-size:1.1rem;border-radius:999px}
+.box .no{background:#edf2f8;color:var(--ink)}
+.box .yes{background:var(--green);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="homeback" href="./">← Chọn môn</a>
+  <header class="hero">
+    <div class="big" aria-hidden="true">☁️</div>
+    <h1>Mã khôi phục</h1>
+    <p>Giữ sao & huy hiệu khi cài lại app</p>
+  </header>
+
+  <section class="card">
+    <h2>🔑 Mã của em</h2>
+    <div class="code" id="code">······</div>
+    <div class="status" id="status"></div>
+    <button class="btn" id="now" type="button">☁️ Sao lưu ngay</button>
+    <p class="tip">👨‍👩‍👧 <b>Bố mẹ:</b> chụp màn hình hoặc ghi lại mã này. Tiến độ của bé được tự sao lưu mỗi khi học. Khi xoá app cài lại hoặc đổi máy, nhập mã này ở bên dưới để lấy lại sao, huy hiệu, chuỗi ngày 🔥 và quà đã đổi.</p>
+  </section>
+
+  <section class="card">
+    <h2>♻️ Khôi phục từ máy cũ</h2>
+    <p>Nhập mã khôi phục cũ (6 ký tự):</p>
+    <input id="inp" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" aria-label="Mã khôi phục cũ">
+    <button class="btn green" id="go" type="button">Khôi phục ➜</button>
+    <div class="result" id="result" aria-live="polite"></div>
+    <p style="font-size:.9rem">Dữ liệu cũ được <b>gộp</b> với dữ liệu trên máy này (giữ phần nhiều sao hơn), không làm mất bài em vừa học. Sau khi khôi phục, máy này dùng mã cũ.</p>
+  </section>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="box">
+    <div style="font-size:48px;line-height:1">♻️</div>
+    <h3 id="mT">Khôi phục mã <span id="mCode"></span>?</h3>
+    <p><b>Bố mẹ xác nhận:</b> trả lời phép tính</p>
+    <div class="q" id="mQ"></div>
+    <input id="mAns" type="number" inputmode="numeric" autocomplete="off" aria-label="Kết quả phép tính">
+    <div class="err" id="mErr"></div>
+    <div class="btns">
+      <button class="no" id="mNo" type="button">Huỷ</button>
+      <button class="yes" id="mYes" type="button">Khôi phục ✓</button>
+    </div>
+  </div>
+</div>
+
+<script>/* Luôn tải lessons.js mới nhất (tránh app/trình duyệt dùng bản cũ trong bộ nhớ đệm) */document.write('<script src="lessons.js?t='+Date.now()+'"><\/script>');</script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+function showCode(){ $("code").textContent = VH_codeText(); }
+function fmtTime(t){ const d=new Date(+t); return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+" ngày "+d.getDate()+"/"+(d.getMonth()+1); }
+function status(){
+  let t=null; try{ t=localStorage.getItem("vh.btime"); }catch(e){}
+  const el=$("status");
+  if(t){ el.className="status ok"; el.textContent="✅ Sao lưu lần cuối: "+fmtTime(t); }
+  else { el.className="status bad"; el.textContent="Chưa sao lưu lần nào"; }
+}
+showCode(); status();
+
+$("now").onclick = function(){
+  const b=this; b.disabled=true; b.textContent="⏳ Đang sao lưu…";
+  VH_backup(true).then(ok=>{
+    b.disabled=false; b.textContent="☁️ Sao lưu ngay";
+    showCode(); status();
+    if(ok===false){ $("status").className="status bad"; $("status").textContent="📶 Chưa sao lưu được. Kiểm tra mạng rồi thử lại nhé!"; }
+    else if(ok===null){ $("status").className="status bad"; $("status").textContent="Em chưa có bài nào để sao lưu — học 1 trò trước nhé!"; }
+  });
+};
+
+/* Ô nhập: tự viết hoa, tự thêm dấu - */
+$("inp").oninput = function(){
+  let v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  this.value = v.length>3 ? v.slice(0,3)+"-"+v.slice(3) : v;
+};
+
+const modal=$("modal"); let A=0,B=0,pending="";
+$("go").onclick = function(){
+  const v=$("inp").value.replace(/[^A-Z0-9]/gi,"").toUpperCase();
+  const r=$("result");
+  if(v.length!==6){ r.className="result bad"; r.textContent="Mã gồm 6 ký tự, ví dụ ABC-123."; return; }
+  if(v===VH_code()){ r.className="result bad"; r.textContent="Đây là mã của chính máy này rồi 🙂"; return; }
+  pending=v; A=3+Math.floor(Math.random()*7); B=3+Math.floor(Math.random()*7);
+  $("mCode").textContent=VH_codeText(v); $("mQ").textContent=A+" × "+B+" = ?"; $("mAns").value=""; $("mErr").textContent="";
+  modal.classList.add("on"); setTimeout(()=>$("mAns").focus(),50);
+};
+$("mNo").onclick=()=>modal.classList.remove("on");
+$("mYes").onclick=function(){
+  if(+$("mAns").value!==A*B){ $("mErr").textContent="Chưa đúng, thử lại nhé!"; return; }
+  modal.classList.remove("on");
+  const r=$("result"), g=$("go");
+  g.disabled=true; g.textContent="⏳ Đang khôi phục…"; r.className="result"; r.textContent="";
+  VH_restore(pending).then(res=>{
+    g.disabled=false; g.textContent="Khôi phục ➜";
+    if(res.ok){
+      r.className="result ok";
+      r.innerHTML=`🎉 Đã khôi phục! Sao của em: ⭐ ${res.before} → ⭐ ${res.after}`;
+      $("inp").value=""; showCode(); status();
+    } else {
+      r.className="result bad";
+      r.textContent = res.error==="not-found" ? "Không tìm thấy mã này. Kiểm tra lại từng ký tự nhé!"
+        : res.error==="network" ? "📶 Không kết nối được. Kiểm tra mạng rồi thử lại nhé!"
+        : res.error==="old-server" ? "Máy chủ chưa được cập nhật (bố mẹ cần dán mã mới vào Apps Script)."
+        : "Không khôi phục được (" + res.error + ").";
+    }
+  });
+};
+})();
+</script>
+</body>
+</html>
